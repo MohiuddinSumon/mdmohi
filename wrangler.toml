@@ -6,3 +6,8 @@ compatibility_date = "2026-12-01"
 [assets]
 directory = "./dist"
 not_found_handling = "404-page"
+
+# Build before every deploy, so `dist/` exists even if the dashboard's
+# build command is left empty.
+[build]
+command = "npm run build"
