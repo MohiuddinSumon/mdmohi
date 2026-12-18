@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile, experience, projects, skills, publications, education } from '../data/profile';
+import { profile, experience, projects, sideProjects, skills, publications, education } from '../data/profile';
 const initials = profile.name.replace('Md. ', '').split(' ').map((w) => w[0]).join('').slice(0, 2);
 ---
 <Base>
@@ -65,12 +65,29 @@ const initials = profile.name.replace('Md. ', '').split(' ').map((w) => w[0]).jo
   <!-- Projects -->
   <section id="projects" class="section">
     <div class="container">
-      <div class="section-head"><div><p class="eyebrow">Projects</p><h2>Selected work</h2></div></div>
+      <div class="section-head"><div><p class="eyebrow">Client work</p><h2>Selected projects</h2></div></div>
       <div class="grid">
         {projects.map((p) => (
           <article class="card project">
             <p class="client">{p.client}</p>
             <h3>{p.title}</h3>
+            <p class="muted">{p.description}</p>
+            <div class="chips">{p.tags.map((t) => <span class="chip">{t}</span>)}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Side projects -->
+  <section id="built" class="section">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Built solo</p><h2>Things I've shipped</h2></div></div>
+      <div class="grid">
+        {sideProjects.map((p) => (
+          <article class="card project">
+            <p class="client">{p.badge}</p>
+            <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title} ↗</a> : p.title}</h3>
             <p class="muted">{p.description}</p>
             <div class="chips">{p.tags.map((t) => <span class="chip">{t}</span>)}</div>
           </article>
@@ -146,14 +163,14 @@ const initials = profile.name.replace('Md. ', '').split(' ').map((w) => w[0]).jo
   .avatar { width: 220px; height: 220px; border-radius: 28px; padding: 0; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent-soft), #fff); }
   .avatar span { font-size: 4.5rem; font-weight: 700; color: var(--accent); }
   .avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
   .stat { display: flex; flex-direction: column; padding: 20px 24px; }
   .stat strong { font-size: 2rem; color: var(--accent); }
   @media (max-width: 760px) {
     .hero-grid { grid-template-columns: 1fr; }
     .avatar { width: 140px; height: 140px; order: -1; }
     .avatar span { font-size: 3rem; }
-    .stats { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
   }
   .about { display: grid; grid-template-columns: 240px 1fr; gap: 32px; }
   .about p { margin: 0 0 12px; font-size: 1.05rem; }

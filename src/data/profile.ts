@@ -5,11 +5,11 @@ export const profile = {
   siteName: 'MD Mohi',
   name: 'Md. Mohiuddin Ahmed',
   shortName: 'Mohi',
-  role: 'Senior Software Engineer',
+  role: 'Senior Backend Engineer',
   location: 'Dhaka, Bangladesh',
   tagline: 'I build backend systems, cloud platforms and AI-powered products.',
   summary:
-    'Senior Software Engineer with 6+ years of experience building scalable backend systems, cloud architectures and AI-powered applications. I mostly work in Python, Go and AWS, with teams in Norway, Japan, Canada, the USA and Bangladesh.',
+    'Senior Backend Engineer with 7+ years building production-grade, cloud-native systems in Python, Django, FastAPI, Go and AWS. I have delivered platforms for carbon credits, ride-sharing, maritime IoT, serverless ticketing, legal AI and computer vision for clients in Japan, Norway, the UK, Sweden, Denmark and Singapore. I build with AI every day (Claude Code, Cursor) and ship side products on my own.',
   avatar: '', // TODO: put a photo in /public (e.g. /me.jpg) and set its path here
   links: {
     github: 'https://github.com/MohiuddinSumon',
@@ -18,22 +18,23 @@ export const profile = {
     youtube: '', // TODO: channel URL when you start posting
   },
   stats: [
-    { value: '6+', label: 'Years building software' },
-    { value: '5', label: 'Countries of clients' },
+    { value: '7+', label: 'Years building software' },
+    { value: '6', label: 'Countries of clients' },
+    { value: '3', label: 'Products shipped solo' },
     { value: '2', label: 'IEEE publications' },
   ],
 };
 
 export const experience = [
   {
-    role: 'Senior Software Engineer',
+    role: 'Senior Backend Engineer',
     company: 'Brain Station 23 PLC',
     period: 'Oct 2021 – Present',
     location: 'Dhaka, Bangladesh',
     points: [
-      'Lead backend work on international client products in aquaculture, maritime, climate and travel.',
-      'Design event-driven microservices and serverless systems on AWS and Azure.',
-      'Mentor engineers and bring in code review, testing and CI/CD practices.',
+      'Direct architecture for international client platforms in legal AI, maritime IoT, aquaculture, climate and mobility.',
+      'Design Go/gRPC microservices, serverless backends and AWS/Azure infrastructure with Terraform and CI/CD.',
+      'Coordinate multiple teams to production launches and mentor engineers.',
     ],
   },
   {
@@ -42,8 +43,8 @@ export const experience = [
     period: 'Dec 2019 – Aug 2021',
     location: 'Dhaka, Bangladesh',
     points: [
-      'Built a PWA e-commerce aggregator on Saleor used by 9,000+ agents nationwide.',
-      'Integrated the GMO payment gateway for a Japanese e-commerce client, lifting sales 65%.',
+      'Built the GraphQL API and payments for R-Store, an e-commerce aggregator used by 9,000+ agents, lifting sales 65%.',
+      'Integrated Keycloak SSO across 100% of partner platforms.',
       'Automated telecom network health checks and reports, cutting days of work to hours.',
     ],
   },
@@ -58,49 +59,74 @@ export const experience = [
 
 export const projects = [
   {
-    title: 'Aquaculture computer vision',
-    client: 'Sensa · Norway',
-    description: 'Real-time YOLOv11 pipeline in Go for fish health and behaviour monitoring, on event-driven AWS services.',
-    tags: ['Go', 'YOLOv11', 'AWS Lambda', 'SQS'],
+    title: 'Legal case management with AI',
+    client: 'CKvens',
+    description: 'Directed architecture for a RAG platform with hybrid BM25 + vector search, where every AI answer cites the exact page and passage of its source.',
+    tags: ['RAG', 'Azure AI Search', 'Mistral OCR', 'Next.js'],
   },
   {
     title: 'Maritime radar intelligence',
     client: 'KAHU · Norway',
-    description: 'Ingestion services for continuous streams from distributed radar hardware, with time-series spatial data under 100 ms p99.',
-    tags: ['Go', 'PostgreSQL', 'Time-series'],
+    description: 'Built the radar processing pipeline from scratch: radar server, grid mapping and object tracking, and a WebSocket-to-ROS 2 bridge.',
+    tags: ['Go', 'C++', 'Rust', 'ROS 2'],
   },
   {
-    title: 'Carbon tracking platform',
-    client: 'agreen · Japan',
-    description: 'Owned the backend from architecture to production: FastAPI services and data aggregation pipelines on AWS.',
-    tags: ['Python', 'FastAPI', 'AWS'],
+    title: 'Aquaculture computer vision',
+    client: 'Norway',
+    description: 'Go video pipeline with YOLOv11 detection that helped cut feed waste 3–5%, worth up to NOK 1.2M a year per facility.',
+    tags: ['Go', 'YOLOv11', 'PyTorch', 'FastAPI'],
   },
   {
-    title: 'Shared trips & ticketing',
-    client: 'Sharebus · Scandinavia',
-    description: 'Serverless backend for shared trips and tickets across Norway, Sweden and Denmark. Shipped the MVP in 6 months.',
-    tags: ['AppSync', 'DynamoDB', 'Cognito'],
+    title: 'Carbon-credit & farm platform',
+    client: 'Agreen · Japan',
+    description: 'Led architecture across five repos, CI/CD and AWS. Reporting cycle time down 50%, active engagement up 60%.',
+    tags: ['Django', 'AWS Lambda', 'React', 'Flutter'],
   },
   {
-    title: 'Port emissions platform',
+    title: 'Peer-to-peer car rental',
+    client: 'LUUP',
+    description: 'Technical oversight on a ~20-service Go/gRPC backend and coordination of 3 teams to a simultaneous production launch.',
+    tags: ['Go', 'gRPC', 'MongoDB', 'EKS'],
+  },
+  {
+    title: 'Port emissions intelligence',
     client: 'Platform 13',
-    description: 'Led design and build of a platform deployed in Singapore, Fujairah, Gibraltar and Santos that cut port emissions 60%.',
-    tags: ['Django', 'Vue.js', 'Azure Service Bus'],
+    description: 'Led backend architecture across 4 global ports, contributing to a 60% reduction in reported port emissions.',
+    tags: ['Django', 'Azure Service Bus', 'Terraform'],
+  },
+];
+
+// Products built and shipped solo.
+export const sideProjects = [
+  {
+    title: 'SquareBrowser',
+    badge: 'Open source · MIT',
+    description: 'A privacy-first Android browser with digital-wellness controls and local-only data. Live on Google Play.',
+    tags: ['React Native', 'Expo', 'Android'],
+    url: 'https://squarebrowser.com',
   },
   {
-    title: 'IoT keyless locks',
-    client: 'Hospitality',
-    description: 'Phone-based room unlocking at booked times with Salto IoT locks, payments and notifications.',
-    tags: ['Django', 'Celery', 'Terraform', 'Stripe'],
+    title: 'Logbook',
+    badge: 'Desktop app',
+    description: 'A desktop time tracker with a local analytics dashboard, smart auto-tagging and Obsidian integration. No account, no cloud.',
+    tags: ['Python', 'Flask', 'SQLite'],
+    url: '', // TODO: link
+  },
+  {
+    title: 'Love Ledger',
+    badge: 'Play Store',
+    description: 'Shared household finance: multi-user ledgers, wallets, budget templates and shared shopping lists.',
+    tags: ['React Native', 'Express', 'PostgreSQL'],
+    url: '', // TODO: link
   },
 ];
 
 export const skills = [
-  { group: 'Languages', items: ['Python', 'Go', 'TypeScript', 'SQL', 'Bash'] },
-  { group: 'Frameworks', items: ['Django', 'DRF', 'FastAPI', 'GraphQL', 'Svelte', 'Vue.js'] },
-  { group: 'Cloud & infra', items: ['AWS', 'Azure', 'Docker', 'Terraform', 'GitHub Actions'] },
-  { group: 'Data', items: ['PostgreSQL', 'DynamoDB', 'Redis', 'MySQL'] },
-  { group: 'AI / ML', items: ['Computer vision', 'YOLOv11', 'Real-time inference', 'GenAI'] },
+  { group: 'Languages', items: ['Python', 'Go', 'C++', 'JavaScript', 'TypeScript'] },
+  { group: 'Frameworks', items: ['Django', 'DRF', 'FastAPI', 'Flask', 'React', 'Vue.js'] },
+  { group: 'Cloud & infra', items: ['AWS', 'Azure', 'Terraform', 'Docker', 'Kubernetes', 'GitHub Actions'] },
+  { group: 'Data & messaging', items: ['PostgreSQL', 'MongoDB', 'DynamoDB', 'InfluxDB', 'gRPC', 'GraphQL'] },
+  { group: 'AI / ML', items: ['RAG', 'Mistral AI', 'YOLOv11', 'PyTorch', 'Azure AI Search', 'Claude Code'] },
 ];
 
 export const publications = [
