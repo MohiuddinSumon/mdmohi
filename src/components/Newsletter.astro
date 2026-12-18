@@ -1,8 +1,7 @@
 ---
 import { newsletter } from '../data/profile';
-const action = newsletter.buttondownUsername
-  ? `https://buttondown.com/api/emails/embed-subscribe/${newsletter.buttondownUsername}`
-  : '';
+// Sends readers to your Substack subscribe page with their email already filled in.
+const action = newsletter.substackUrl ? `${newsletter.substackUrl.replace(/\/$/, '')}/subscribe` : '';
 ---
 <div class="card newsletter">
   <div>
@@ -10,7 +9,7 @@ const action = newsletter.buttondownUsername
     <h2>Get new posts by email</h2>
     <p class="muted">{newsletter.blurb}</p>
   </div>
-  <form action={action || undefined} method="post" target="_blank" class="nl-form">
+  <form action={action || undefined} method="get" target="_blank" rel="noopener" class="nl-form">
     <label class="sr-only" for="nl-email">Email address</label>
     <input id="nl-email" type="email" name="email" placeholder="you@example.com" required disabled={!action} />
     <button class="btn btn-primary" type="submit" disabled={!action}>{action ? 'Subscribe' : 'Coming soon'}</button>

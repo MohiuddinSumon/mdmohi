@@ -129,5 +129,5 @@ collections:
             label: Newsletter
             widget: object
             fields:
-              - { name: buttondownUsername, label: Buttondown username, widget: string, required: false, hint: Leave empty to show "Coming soon" }
+              - { name: substackUrl, label: Substack URL, widget: string, required: false, hint: 'e.g. https://mdmohi.substack.com. Leave empty to show "Coming soon"' }
               - { name: blurb, label: Signup text, widget: text }

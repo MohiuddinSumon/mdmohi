@@ -13,7 +13,7 @@ Two ways, both end up as commits in this repo, and Cloudflare Pages redeploys on
 
 ## Newsletter
 
-The signup form posts to [Buttondown](https://buttondown.com). Create a free account, then put your username in `newsletter.buttondownUsername` (or in the admin panel under Site content → Newsletter). Until then the form shows "Coming soon".
+The newsletter runs on [Substack](https://substack.com). Create a free publication, then put its URL (for example `https://mdmohi.substack.com`) in `newsletter.substackUrl`, or in the admin panel under Site content → Newsletter. The signup form opens your Substack subscribe page with the reader's email filled in. Until the URL is set, the form shows "Coming soon".
 
 ## Run locally
 
