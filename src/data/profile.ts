@@ -2,4 +2,4 @@
 // Empty strings ("") are placeholders still to fill in.
 import site from './site.json';
 
-export const { profile, experience, projects, sideProjects, skills, publications, education, tea, newsletter } = site;
+export const { profile, experience, projects, sideProjects, skills, publications, education, tea, newsletter, analytics } = site;
