@@ -134,3 +134,8 @@ collections:
             fields:
               - { name: substackUrl, label: Substack URL, widget: string, required: false, hint: 'e.g. https://mdmohi.substack.com. Leave empty to show "Coming soon"' }
               - { name: blurb, label: Signup text, widget: text }
+          - name: analytics
+            label: Analytics
+            widget: object
+            fields:
+              - { name: clarityId, label: Microsoft Clarity project ID, widget: string, required: false, hint: 'From clarity.microsoft.com → your project → Settings → Overview, e.g. abcd1234ef. Leave empty to turn Clarity off.' }
