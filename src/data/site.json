@@ -76,7 +76,8 @@
         "Azure AI Search",
         "Mistral OCR",
         "Next.js"
-      ]
+      ],
+      "result": "Every AI answer cites its page and passage"
     },
     {
       "title": "Maritime radar intelligence",
@@ -87,7 +88,8 @@
         "C++",
         "Rust",
         "ROS 2"
-      ]
+      ],
+      "result": "Radar pipeline built from scratch"
     },
     {
       "title": "Aquaculture computer vision",
@@ -100,7 +102,8 @@
         "FastAPI"
       ],
       "featured": true,
-      "outcome": "Up to NOK 1.2M a year per facility"
+      "outcome": "Up to NOK 1.2M a year per facility",
+      "result": "3–5% less feed waste"
     },
     {
       "title": "Carbon-credit & farm platform",
@@ -111,7 +114,8 @@
         "AWS Lambda",
         "React",
         "Flutter"
-      ]
+      ],
+      "result": "Reporting cycle time down 50%"
     },
     {
       "title": "Peer-to-peer car rental",
@@ -122,7 +126,8 @@
         "gRPC",
         "MongoDB",
         "EKS"
-      ]
+      ],
+      "result": "3 teams, one launch day"
     },
     {
       "title": "Port emissions intelligence",
@@ -132,7 +137,8 @@
         "Django",
         "Azure Service Bus",
         "Terraform"
-      ]
+      ],
+      "result": "Helped cut reported port emissions 60%"
     }
   ],
   "sideProjects": [

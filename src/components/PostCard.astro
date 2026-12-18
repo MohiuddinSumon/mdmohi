@@ -14,7 +14,7 @@ const date = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month
 <style>
   .post { display: flex; flex-direction: column; gap: 8px; color: var(--text); }
   .post:hover { text-decoration: none; border-color: var(--accent); }
-  .post img { border-radius: 10px; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 4px; }
+  .post img { border-radius: var(--radius); aspect-ratio: 16/9; object-fit: cover; margin-bottom: 4px; }
   .post time { font-size: .85rem; }
   .post p { margin: 0; }
   .post .chips { margin-top: auto; padding-top: 6px; }
