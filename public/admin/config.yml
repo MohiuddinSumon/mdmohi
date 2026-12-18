@@ -85,6 +85,8 @@ collections:
               - { name: client, label: Client, widget: string }
               - { name: description, label: Description, widget: text }
               - { name: tags, label: Tags, widget: list }
+              - { name: featured, label: Feature on homepage (pick one), widget: boolean, required: false, default: false }
+              - { name: outcome, label: Headline result (shown big when featured), widget: string, required: false }
           - name: sideProjects
             label: Things I've shipped
             widget: list
