@@ -1,0 +1,27 @@
+---
+import { newsletter } from '../data/profile';
+const action = newsletter.buttondownUsername
+  ? `https://buttondown.com/api/emails/embed-subscribe/${newsletter.buttondownUsername}`
+  : '';
+---
+<div class="card newsletter">
+  <div>
+    <p class="eyebrow">Newsletter</p>
+    <h2>Get new posts by email</h2>
+    <p class="muted">{newsletter.blurb}</p>
+  </div>
+  <form action={action || undefined} method="post" target="_blank" class="nl-form">
+    <label class="sr-only" for="nl-email">Email address</label>
+    <input id="nl-email" type="email" name="email" placeholder="you@example.com" required disabled={!action} />
+    <button class="btn btn-primary" type="submit" disabled={!action}>{action ? 'Subscribe' : 'Coming soon'}</button>
+  </form>
+</div>
+<style>
+  .newsletter { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; padding: 32px; }
+  .newsletter p { margin: 8px 0 0; }
+  .nl-form { display: flex; gap: 10px; }
+  .nl-form input { flex: 1; min-width: 0; font: inherit; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+  .nl-form input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .nl-form button:disabled { opacity: .55; cursor: not-allowed; }
+  @media (max-width: 760px) { .newsletter { grid-template-columns: 1fr; } }
+</style>

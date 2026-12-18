@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article class="section">
+    <div class="container narrow">
+      <a href="/blog/" class="back">← All posts</a>
+      <h1>{post.data.title}</h1>
+      <p class="meta muted"><time datetime={post.data.date.toISOString()}>{date}</time>{post.data.draft && ' · Draft'}</p>
+      {post.data.tags.length > 0 && <div class="chips">{post.data.tags.map((t) => <span class="chip">{t}</span>)}</div>}
+      {post.data.cover && <img class="cover" src={post.data.cover} alt="" />}
+      <div class="card prose"><Content /></div>
+    </div>
+  </article>
+  <section class="section"><div class="container narrow"><Newsletter /></div></section>
+</Base>
+<style>
+  .narrow { max-width: 760px; }
+  .back { font-size: .9rem; font-weight: 600; }
+  h1 { font-size: clamp(2rem, 4.5vw, 2.6rem); margin: 16px 0 8px; }
+  .meta { margin: 0 0 12px; }
+  .cover { border-radius: var(--radius); margin: 24px 0 0; }
+  .prose { margin-top: 24px; padding: 32px; }
+  .prose :global(> :first-child) { margin-top: 0; }
+  .narrow :global(.newsletter) { grid-template-columns: 1fr; }
+</style>

@@ -1,0 +1,133 @@
+# Admin panel settings (Sveltia CMS). Docs: https://sveltiacms.app/en/docs
+backend:
+  name: github
+  repo: MohiuddinSumon/mdmohi
+  branch: main
+  # To sign in with a GitHub button instead of a token, deploy the free
+  # sveltia-cms-auth Cloudflare Worker and put its URL here:
+  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+
+site_url: https://mdmohi.pages.dev
+display_url: https://mdmohi.pages.dev
+media_folder: public/images/blog
+public_folder: /images/blog
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date | date('YYYY-MM-DD')}}{{draft | ternary(' · DRAFT', '')}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Short description, widget: text, hint: Shown on cards and in search results }
+      - { name: date, label: Publish date, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD }
+      - { name: tags, label: Tags, widget: list, required: false, default: [] }
+      - { name: cover, label: Cover image, widget: image, required: false }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: true }
+      - { name: body, label: Post, widget: markdown }
+
+  - name: settings
+    label: Site content
+    files:
+      - name: site
+        label: Profile, experience and projects
+        file: src/data/site.json
+        format: json
+        fields:
+          - name: profile
+            label: Profile
+            widget: object
+            fields:
+              - { name: siteName, label: Site name, widget: string }
+              - { name: name, label: Full name, widget: string }
+              - { name: shortName, label: Short name, widget: string }
+              - { name: role, label: Job title, widget: string }
+              - { name: location, label: Location, widget: string }
+              - { name: tagline, label: Tagline, widget: string }
+              - { name: summary, label: About me, widget: text }
+              - { name: avatar, label: Photo, widget: image, required: false }
+              - name: links
+                label: Links
+                widget: object
+                fields:
+                  - { name: github, label: GitHub URL, widget: string, required: false }
+                  - { name: linkedin, label: LinkedIn URL, widget: string, required: false }
+                  - { name: email, label: Public email, widget: string, required: false }
+                  - { name: youtube, label: YouTube channel URL, widget: string, required: false }
+              - name: stats
+                label: Key numbers
+                widget: list
+                fields:
+                  - { name: value, label: Number, widget: string }
+                  - { name: label, label: Label, widget: string }
+          - name: experience
+            label: Experience
+            widget: list
+            summary: "{{role}} · {{company}}"
+            fields:
+              - { name: role, label: Role, widget: string }
+              - { name: company, label: Company, widget: string }
+              - { name: period, label: Period, widget: string }
+              - { name: location, label: Location, widget: string }
+              - { name: points, label: Highlights, widget: list, field: { name: point, label: Highlight, widget: text } }
+          - name: projects
+            label: Client projects
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: client, label: Client, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: tags, label: Tags, widget: list }
+          - name: sideProjects
+            label: Things I've shipped
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: badge, label: Badge, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: tags, label: Tags, widget: list }
+              - { name: url, label: Link, widget: string, required: false }
+          - name: skills
+            label: Skills
+            widget: list
+            summary: "{{group}}"
+            fields:
+              - { name: group, label: Group, widget: string }
+              - { name: items, label: Skills, widget: list }
+          - name: publications
+            label: Publications
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: venue, label: Venue, widget: string }
+              - { name: url, label: Link, widget: string }
+          - name: education
+            label: Education
+            widget: object
+            fields:
+              - { name: degree, label: Degree, widget: string }
+              - { name: school, label: School, widget: string }
+              - { name: period, label: Period, widget: string }
+          - name: tea
+            label: Buy me a tea
+            widget: object
+            fields:
+              - { name: pricePerCup, label: Price per cup (BDT), widget: number, value_type: int }
+              - { name: presets, label: Cup presets, widget: list, field: { name: cups, label: Cups, widget: number, value_type: int } }
+              - { name: bkashLink, label: bKash payment link, widget: string, required: false }
+              - { name: qrImage, label: Bangla QR image, widget: image, required: false }
+          - name: newsletter
+            label: Newsletter
+            widget: object
+            fields:
+              - { name: buttondownUsername, label: Buttondown username, widget: string, required: false, hint: Leave empty to show "Coming soon" }
+              - { name: blurb, label: Signup text, widget: text }

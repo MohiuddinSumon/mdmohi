@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { getPosts } from '../lib/posts';
 import { profile, experience, projects, sideProjects, skills, publications, education } from '../data/profile';
+const latest = (await getPosts()).slice(0, 3);
 const initials = profile.name.replace('Md. ', '').split(' ').map((w) => w[0]).join('').slice(0, 2);
 ---
 <Base>
@@ -123,6 +127,19 @@ const initials = profile.name.replace('Md. ', '').split(' ').map((w) => w[0]).jo
       </div>
     </div>
   </section>
+
+  <!-- Blog -->
+  {latest.length > 0 && (
+    <section id="blog" class="section">
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow">Blog</p><h2>Latest writing</h2></div><a href="/blog/">All posts →</a></div>
+        <div class="grid">{latest.map((post) => <PostCard post={post} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <!-- Newsletter -->
+  <section class="section"><div class="container"><Newsletter /></div></section>
 
   <!-- Channels -->
   <section id="channels" class="section">

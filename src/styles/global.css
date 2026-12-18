@@ -39,3 +39,11 @@ h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
 .btn-tea { background: var(--tea); color: #fff; border-color: var(--tea); }
 .btn-tea:hover { background: #92400e; border-color: #92400e; }
 .btn[aria-disabled='true'] { opacity: .55; pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.prose { font-size: 1.07rem; line-height: 1.75; }
+.prose h2 { font-size: 1.5rem; margin: 2em 0 .6em; }
+.prose h3 { font-size: 1.2rem; margin: 1.6em 0 .5em; }
+.prose pre { padding: 16px; border-radius: 12px; overflow-x: auto; font-size: .9rem; }
+.prose code:not(pre code) { background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+.prose img { border-radius: 12px; margin: 1.5em 0; }
+.prose blockquote { margin: 1.5em 0; padding: 4px 20px; border-left: 3px solid var(--accent); color: var(--muted); }
