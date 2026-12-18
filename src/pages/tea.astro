@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import { tea } from '../data/profile';
+---
+<Base title="Buy me a tea" description="Support my work with a cup of tea via bKash, Nagad or any Bangla QR app.">
+  <section class="section">
+    <div class="container tea">
+      <div>
+        <p class="eyebrow tea-eyebrow">Buy me a tea</p>
+        <h1>☕ এক কাপ চা?</h1>
+        <p class="lead muted">If something here helped you, you can buy me a cup of tea. One cup is ৳{tea.pricePerCup}. Payments go straight to my bKash or Nagad.</p>
+
+        <div class="card picker">
+          <h2>How many cups?</h2>
+          <div class="cups" role="radiogroup" aria-label="Number of cups">
+            {tea.presets.map((n, i) => (
+              <button type="button" class:list={['cup', { selected: i === 0 }]} data-cups={n} role="radio" aria-checked={i === 0 ? 'true' : 'false'}>
+                <span>{'☕'.repeat(Math.min(n, 4))}</span>
+                <strong>{n} {n === 1 ? 'cup' : 'cups'}</strong>
+                <small>৳{n * tea.pricePerCup}</small>
+              </button>
+            ))}
+          </div>
+          <label class="field">Or enter cups
+            <input id="custom" type="number" min="1" max="100" placeholder="e.g. 3" />
+          </label>
+          <label class="field">Your name (optional)<input id="name" type="text" maxlength="60" /></label>
+          <label class="field">Message (optional)<textarea id="msg" rows="2" maxlength="200"></textarea></label>
+          <div class="total">Total: <strong id="total">৳{tea.presets[0] * tea.pricePerCup}</strong></div>
+          {tea.bkashLink
+            ? <a class="btn btn-tea pay" href={tea.bkashLink} target="_blank" rel="noopener">Pay with bKash</a>
+            : <span class="btn btn-tea pay" aria-disabled="true">Pay with bKash (coming soon)</span>}
+          <p class="note muted">🔒 This site never sees your PIN or OTP. You pay inside your bKash or Nagad app.</p>
+        </div>
+      </div>
+
+      <aside class="card qr">
+        <h2>Scan to pay</h2>
+        <p class="muted">Works with Nagad, Rocket, Upay, bKash or any bank app that supports Bangla QR.</p>
+        {tea.qrImage ? <img src={tea.qrImage} alt="Bangla QR code for payment" /> : <div class="qr-ph">QR code<br />coming soon</div>}
+      </aside>
+    </div>
+
+    <div class="container">
+      <div class="card wall">
+        <h2>Supporters</h2>
+        <p class="muted">Kind people who bought me tea will be listed here. Be the first!</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ price: tea.pricePerCup }}>
+  const cups = document.querySelectorAll('.cup');
+  const custom = document.getElementById('custom');
+  const total = document.getElementById('total');
+  const set = (n) => { total.textContent = '৳' + (n * price).toLocaleString('en-US'); };
+  cups.forEach((b) => b.addEventListener('click', () => {
+    cups.forEach((c) => { c.classList.remove('selected'); c.setAttribute('aria-checked', 'false'); });
+    b.classList.add('selected'); b.setAttribute('aria-checked', 'true');
+    custom.value = '';
+    set(Number(b.dataset.cups));
+  }));
+  custom.addEventListener('input', () => {
+    const n = Math.max(0, Math.floor(Number(custom.value) || 0));
+    if (n > 0) cups.forEach((c) => { c.classList.remove('selected'); c.setAttribute('aria-checked', 'false'); });
+    set(n);
+  });
+</script>
+
+<style>
+  .tea { display: grid; grid-template-columns: 1fr 320px; gap: 28px; align-items: start; margin-bottom: 28px; }
+  @media (max-width: 820px) { .tea { grid-template-columns: 1fr; } }
+  .tea-eyebrow { color: var(--tea); }
+  h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); margin: 4px 0 12px; }
+  .lead { font-size: 1.1rem; margin: 0 0 24px; max-width: 560px; }
+  .picker h2, .qr h2, .wall h2 { font-size: 1.2rem; margin-bottom: 14px; }
+  .cups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+  @media (max-width: 520px) { .cups { grid-template-columns: repeat(2, 1fr); } }
+  .cup { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font: inherit; color: var(--text); }
+  .cup:hover { border-color: var(--tea); }
+  .cup.selected { border-color: var(--tea); background: var(--tea-soft); }
+  .cup small { color: var(--muted); }
+  .field { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; font-weight: 500; margin-bottom: 14px; }
+  .field input, .field textarea { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .field input:focus, .field textarea:focus { outline: 2px solid var(--tea); border-color: transparent; }
+  .total { font-size: 1.1rem; margin: 6px 0 14px; }
+  .pay { width: 100%; justify-content: center; padding: 14px; }
+  .note { font-size: .85rem; margin: 12px 0 0; }
+  .qr { text-align: center; position: sticky; top: 84px; }
+  .qr p { font-size: .9rem; }
+  .qr-ph { aspect-ratio: 1; border: 2px dashed var(--line); border-radius: 12px; display: grid; place-items: center; color: var(--muted); }
+</style>
