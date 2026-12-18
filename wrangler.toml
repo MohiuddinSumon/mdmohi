@@ -11,3 +11,6 @@ not_found_handling = "404-page"
 # build command is left empty.
 [build]
 command = "npm run build"
+
+# Branch and PR builds run `wrangler preview`, which needs this block (it can stay empty).
+[previews]
