@@ -6,7 +6,6 @@ import { tea } from '../data/profile';
   <section class="section">
     <div class="container tea">
       <div>
-        <p class="eyebrow tea-eyebrow">Buy me a tea</p>
         <h1>☕ এক কাপ চা?</h1>
         <p class="lead muted">If something here helped you, you can buy me a cup of tea. One cup is ৳{tea.pricePerCup}. Payments go straight to my bKash or Nagad.</p>
 
@@ -71,23 +70,22 @@ import { tea } from '../data/profile';
 <style>
   .tea { display: grid; grid-template-columns: 1fr 320px; gap: 28px; align-items: start; margin-bottom: 28px; }
   @media (max-width: 820px) { .tea { grid-template-columns: 1fr; } }
-  .tea-eyebrow { color: var(--tea); }
   h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); margin: 4px 0 12px; }
   .lead { font-size: 1.1rem; margin: 0 0 24px; max-width: 560px; }
   .picker h2, .qr h2, .wall h2 { font-size: 1.2rem; margin-bottom: 14px; }
   .cups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
   @media (max-width: 520px) { .cups { grid-template-columns: repeat(2, 1fr); } }
-  .cup { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font: inherit; color: var(--text); }
+  .cup { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border-radius: var(--radius); border: 1.5px solid var(--line); background: #fff; cursor: pointer; font: inherit; color: var(--text); }
   .cup:hover { border-color: var(--tea); }
   .cup.selected { border-color: var(--tea); background: var(--tea-soft); }
   .cup small { color: var(--muted); }
   .field { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; font-weight: 500; margin-bottom: 14px; }
-  .field input, .field textarea { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .field input, .field textarea { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
   .field input:focus, .field textarea:focus { outline: 2px solid var(--tea); border-color: transparent; }
   .total { font-size: 1.1rem; margin: 6px 0 14px; }
   .pay { width: 100%; justify-content: center; padding: 14px; }
   .note { font-size: .85rem; margin: 12px 0 0; }
   .qr { text-align: center; position: sticky; top: 84px; }
   .qr p { font-size: .9rem; }
-  .qr-ph { aspect-ratio: 1; border: 2px dashed var(--line); border-radius: 12px; display: grid; place-items: center; color: var(--muted); }
+  .qr-ph { aspect-ratio: 1; border: 2px dashed var(--line); border-radius: var(--radius); display: grid; place-items: center; color: var(--muted); }
 </style>

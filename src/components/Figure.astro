@@ -1,0 +1,31 @@
+---
+// Original two-colour figure: a terminal that draws. Its pen tip starts the stroke
+// that leads to a result, so the pen and the line always line up.
+interface Props { label?: string; stroke?: boolean; class?: string }
+const { label = 'A small terminal with legs, drawing a line with a pen', stroke = true, class: cls } = Astro.props;
+---
+<svg class:list={['figure', cls]} viewBox="0 0 240 270" role="img" aria-label={label}>
+  <g class="body">
+    <path d="M66 120 L58 152 M106 120 L114 152" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" fill="none" />
+    <path d="M48 154 H66 M106 154 H124" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" />
+    <rect x="24" y="20" width="124" height="100" rx="12" fill="var(--ink)" />
+    <rect x="36" y="32" width="100" height="64" rx="5" fill="var(--paper)" />
+    <path d="M48 56 l9 7 l-9 7" stroke="var(--mark)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <rect class="eye" x="80" y="50" width="8" height="20" rx="1.5" fill="var(--ink)" />
+    <rect class="eye" x="102" y="50" width="8" height="20" rx="1.5" fill="var(--ink)" />
+    <path d="M148 78 Q170 86 180 114" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" fill="none" />
+    <path d="M176 108 L197 147" stroke="var(--mark)" stroke-width="8" stroke-linecap="round" />
+  </g>
+  {stroke && <path class="trace" pathLength="1" d="M199 150 C 214 196, 128 212, 70 222 S 18 244, 22 268" stroke="var(--mark)" stroke-width="3.5" stroke-linecap="round" fill="none" />}
+</svg>
+<style>
+  .figure { display: block; width: 100%; height: auto; overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    .trace { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s cubic-bezier(.45,.05,.25,1) .35s forwards; }
+    .body { transform-origin: 86px 154px; animation: lean 1.4s ease-in-out .35s 1; }
+    .eye { animation: look 1.4s ease-in-out .35s 1; }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes lean { 0%, 100% { transform: rotate(0); } 45% { transform: rotate(2.5deg); } }
+  @keyframes look { 0%, 100% { transform: translate(0, 0); } 40%, 70% { transform: translate(4px, 4px); } }
+</style>

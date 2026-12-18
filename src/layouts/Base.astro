@@ -5,13 +5,13 @@ interface Props { title?: string; description?: string }
 const { title, description = profile.tagline } = Astro.props;
 const pageTitle = title ? `${title} · ${profile.siteName}` : `${profile.siteName} · ${profile.role}`;
 const path = Astro.url.pathname;
+const contactHref = profile.links.email ? `mailto:${profile.links.email}` : '/#contact';
 const nav = [
-  { href: '/#about', label: 'About' },
+  { href: '/#work', label: 'Work' },
   { href: '/#experience', label: 'Experience' },
-  { href: '/#projects', label: 'Projects' },
-  { href: '/#built', label: 'Built' },
-  { href: '/blog/', label: 'Blog' },
-  ...(profile.links.youtube ? [{ href: '/#channels', label: 'Channels' }] : []),
+  { href: '/blog/', label: 'Writing' },
+  ...(profile.links.youtube ? [{ href: '/#channels', label: 'Videos' }] : []),
+  { href: '/tea', label: 'Buy me a tea' },
 ];
 ---
 <!doctype html>
@@ -24,24 +24,21 @@ const nav = [
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/familjen-grotesk/latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/familjen-grotesk/font.css" />
+    <link rel="stylesheet" href="/fonts/instrument-sans/font.css" />
+    <script is:inline src="/js/menu.js" defer></script>
   </head>
   <body>
+    <a class="skip sr-only" href="#main">Skip to content</a>
     <header class="site-header">
-      <div class="container bar">
-        <a href="/" class="brand"><span class="logo">M</span>{profile.siteName}</a>
-        <nav aria-label="Main">
-          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-          <a href="/tea" class:list={['tea-link', { active: path.startsWith('/tea') }]}>☕ <span class="tea-long">Buy me a </span>tea</a>
-        </nav>
-        <details class="mobile-menu">
-          <summary>Menu</summary>
-          <nav aria-label="Main (mobile)">
-            {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-          </nav>
-        </details>
-      </div>
+      <nav class="container bar" data-ts-menu aria-label="Main">
+        <a href="/" rel="home">{profile.siteName}</a>
+        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) && n.href !== '/' ? 'page' : undefined}>{n.label}</a>)}
+        <a href={contactHref} data-ts-keep class="contact">Get in touch</a>
+      </nav>
     </header>
-    <main><slot /></main>
+    <main id="main"><slot /></main>
     <footer class="site-footer">
       <div class="container foot">
         <span>© {new Date().getFullYear()} {profile.name}</span>
@@ -51,28 +48,13 @@ const nav = [
   </body>
 </html>
 <style>
-  .site-header { position: sticky; top: 0; z-index: 10; background: rgba(244, 245, 250, .85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-weight: 700; color: var(--text); font-size: 1.1rem; }
-  .brand:hover { text-decoration: none; }
-  .logo { width: 32px; height: 32px; border-radius: 10px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: .95rem; }
-  nav { display: flex; gap: 20px; align-items: center; font-size: .92rem; overflow-x: auto; }
-  nav a { color: var(--muted); white-space: nowrap; }
-  nav a:hover { color: var(--text); text-decoration: none; }
-  .tea-link { color: #92400e !important; font-weight: 600; background: var(--tea-soft); padding: 6px 12px; border-radius: 999px; }
-  .mobile-menu { display: none; position: relative; }
-  .mobile-menu summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 1rem; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-  .mobile-menu summary::-webkit-details-marker { display: none; }
-  .mobile-menu nav { position: absolute; right: 0; top: calc(100% + 8px); display: flex; flex-direction: column; align-items: stretch; gap: 0; min-width: 180px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
-  .mobile-menu nav a { padding: 10px 12px; font-size: 1rem; color: var(--text); border-radius: 8px; }
-  .mobile-menu nav a:hover { background: var(--bg); }
-  @media (max-width: 760px) {
-    .bar > nav a:not(.tea-link) { display: none; }
-    .bar > nav { margin-left: auto; }
-    .mobile-menu { display: block; }
-    .bar { gap: 10px; }
-  }
-  @media (max-width: 360px) { .tea-long { display: none; } }
-  .site-footer { border-top: 1px solid var(--line); padding: 28px 0; margin-top: 40px; font-size: .9rem; }
+  .skip:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; clip: auto; margin: 0; padding: 8px 12px; background: var(--ink); color: var(--paper); z-index: 20; }
+  .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); }
+  .bar { display: flex; align-items: center; justify-content: flex-end; gap: .4rem 1.6rem; min-height: 72px; font-size: 1rem; }
+  .bar > a { color: var(--ink); text-decoration: none; }
+  .bar > a:hover, .bar > a[aria-current='page'] { text-decoration: underline; text-underline-offset: .25em; }
+  .bar > a[rel~='home'] { margin-inline-end: auto; font-family: var(--display); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+  .bar > .contact { font-weight: 600; color: var(--mark); }
+  .site-footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: .92rem; }
   .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 </style>
