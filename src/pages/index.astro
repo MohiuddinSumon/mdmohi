@@ -19,6 +19,9 @@ const ext = { target: '_blank', rel: 'noopener' };
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
 <Base>
+  <div class="threaded" id="threaded">
+  <!-- The line keeps drawing as you scroll, from the opening result down to contact -->
+  <svg class="thread" id="thread" aria-hidden="true" focusable="false"><path pathLength="1" /></svg>
   <!-- Opening: the figure draws a line to the first result -->
   <section class="opening">
     <h1 class="title">I build backend, cloud and AI systems.</h1>
@@ -180,9 +183,61 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
       </div>
     </section>
   </div>
+  </div>
 </Base>
 
+<script>
+  const wrap = document.getElementById('threaded') as HTMLElement;
+  const svg = document.getElementById('thread') as unknown as SVGSVGElement;
+  const path = svg.querySelector('path') as SVGPathElement;
+  const result = wrap.querySelector('.opening .result') as HTMLElement;
+  const target = wrap.querySelector('#contact .heading') as HTMLElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let y0 = 0, y1 = 1;
+
+  function layout() {
+    const box = wrap.getBoundingClientRect();
+    const r = result.getBoundingClientRect();
+    const t = target.getBoundingClientRect();
+    const W = box.width, H = wrap.scrollHeight;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.style.height = H + 'px';
+    const side = Math.max(14, (t.left - box.left) / 2);
+    const sx = r.left - box.left + 6, sy = r.bottom - box.top + 10;
+    const ex = t.left - box.left - 12, ey = t.top - box.top + t.height / 2;
+    const top = sy + 90, bottom = ey - 90;
+    let d = `M${sx} ${sy} C ${sx} ${sy + 60}, ${side} ${sy + 20}, ${side} ${top}`;
+    const waves = Math.max(1, Math.round((bottom - top) / 520));
+    const step = (bottom - top) / waves, amp = Math.min(side * 0.6, 28);
+    for (let i = 0; i < waves; i++) {
+      const a = top + i * step;
+      const dir = i % 2 ? -1 : 1;
+      d += ` C ${side + amp * dir} ${a + step * 0.35}, ${side - amp * dir} ${a + step * 0.65}, ${side} ${a + step}`;
+    }
+    d += ` C ${side} ${ey - 30}, ${ex - 40} ${ey}, ${ex} ${ey}`;
+    path.setAttribute('d', d);
+    y0 = sy; y1 = ey;
+    draw();
+  }
+
+  function draw() {
+    if (still.matches) { path.style.strokeDashoffset = '0'; return; }
+    const reach = window.scrollY + window.innerHeight * 0.75 - wrap.getBoundingClientRect().top - window.scrollY;
+    const p = Math.min(1, Math.max(0, (reach - y0) / (y1 - y0)));
+    path.style.strokeDashoffset = String(1 - p);
+  }
+
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; draw(); }); } }, { passive: true });
+  new ResizeObserver(layout).observe(wrap);
+  document.fonts?.ready.then(layout);
+  layout();
+</script>
+
 <style>
+  .threaded { position: relative; }
+  .thread { position: absolute; inset: 0 auto auto 0; width: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+  .thread path { fill: none; stroke: #12805f; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
   .opening {
     display: grid;
     max-width: var(--max); margin: 0 auto;
